@@ -220,7 +220,7 @@ impl ApplicationHandler<()> for App {
                 WindowEvent::Resized(_) => {
                     let size = content_size(frame);
                     let _ = r.shell.window.request_inner_size(size);
-                    view.resize(size);
+                    if let Some(v) = r.view() { v.resize(size); }
                     return frame.request_redraw();
                 }
                 WindowEvent::RedrawRequested => {
