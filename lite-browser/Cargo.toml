@@ -8,6 +8,8 @@ servo = { version = "=0.9.0", default-features = false, features = ["aws-lc-rs",
 embedder_traits = { package = "servo-embedder-traits", version = "=0.9.0" }
 winit = "0.30.13"
 url = "2.5"
+keyboard-types = "0.8"
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Graphics_Gdi"] }
 euclid = "0.22"
 rustls = { version = "0.23", default-features = false, features = ["std", "tls12"] }
 
