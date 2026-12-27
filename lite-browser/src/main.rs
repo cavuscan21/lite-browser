@@ -32,6 +32,7 @@ impl EventLoopWaker for Waker {
 struct Shell {
     frame: Window,
     window: Window,
+    context: Rc<WindowRenderingContext>,
     tabs: RefCell<Tabs>,
 }
 impl Shell {
@@ -391,6 +392,6 @@ fn main() -> Result<(), Box<dyn Error>> {
     };
     let event_loop = EventLoop::<()>::with_user_event().build()?;
     let waker = Waker(event_loop.create_proxy());
-    let mut app = App { waker, url, running: None, cursor: (0.0, 0.0), mods: Default::default(), input: None, frame_x: 0.0 };
+    let mut app = App { waker, url, running: None, cursor: (0.0, 0.0), mods: Default::default(), input: None, frame_pos: (0.0, 0.0) };
     Ok(event_loop.run_app(&mut app)?)
 }
