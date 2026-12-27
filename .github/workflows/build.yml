@@ -1,0 +1,23 @@
+name: build-windows
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 240
+    defaults:
+      run:
+        working-directory: lite-browser
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show
+      - run: cargo build --release
+      - shell: pwsh
+        run: |
+          mkdir dist
+          cp target/release/lite-browser.exe dist
+          Get-ChildItem target/release -Recurse -Include libEGL.dll,libGLESv2.dll | Copy-Item -Destination dist -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lite-browser
+          path: lite-browser/dist
+        
